@@ -941,6 +941,151 @@ article svg path {
 
 /* end of GUIDE */
 
+/* FOOTER & NEWSLETTER */
+section.pc__newsletter {
+  border-top: 1px solid #e5ebe5;
+}
+
+.newsletter__grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  background: var(--card-bg);
+  padding: 50px;
+  border-radius: 20px;
+}
+
+.pc__newsletter .content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.pc__newsletter .label_box {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.pc__newsletter h3 {
+  font-size: 30px;
+  line-height: 1;
+  margin: 0;
+  letter-spacing: -0.02rem;
+  color: var(--label-head-color);
+}
+
+.label_box span {
+  color: var(--label-head-color);
+  text-transform: uppercase;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.pc__newsletter p {
+  margin: 0;
+  font-size: 15px;
+  max-width: 65ch;
+  line-height: 20px;
+  color: var(--label-head-color);
+}
+
+.pc__newsletter label.label__hidden {
+  display: none;
+}
+
+.pc__newsletter svg {
+  width: 30px;
+  height: 30px;
+}
+
+.pc__newsletter .form__fields {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.pc__newsletter .form__fields input {
+  padding: 15px;
+  width: 100%;
+  background-color: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: 5px;
+  font-size: 16px;
+}
+
+.pc__newsletter input:focus-visible {
+  outline: none;
+}
+
+.pc__newsletter button.newsletter__submit {
+  padding: 15px;
+  background-color: var(--btn-bg-color);
+  border: 1px solid var(--btn-bg-color);
+  border-radius: 5px;
+  color: var(--btn-color);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.pc__newsletter button.newsletter__submit:hover {
+  background-color: var(--btn-bghover-color);
+  border: 1px solid var(--btn-bghover-color);
+}
+
+.pc__newsletter svg path {
+  fill: var(--color-primary);
+  opacity: 1;
+}
+
+.pc__newsletter svg path+path {
+  fill: #fff;
+}
+
+footer .ft__menu {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+footer ul.ft__menu-list {
+  padding-left: 0;
+  list-style: none;
+  margin-block: 0.5rem;
+}
+
+footer ul.ft__menu-list li {
+  line-height: 1.5;
+}
+
+.ft__menu-col h4 {
+  margin: 0;
+  font-size: 22px;
+  text-transform: capitalize;
+  color: var(--ft-menu-heading);
+}
+
+ul.ft__menu-list a {
+  font-size: 15px;
+  color: var(--ft-menuitem-color);
+}
+
+ul.ft__menu-list a:hover {
+  color: var(--ft-menuhover-color);
+}
+
+footer .copyright {
+  padding-block: 0.5rem 1.5rem;
+}
+
+footer p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ft-menuitem-color);
+}
+
+/* end of FOOTER & NEWSLETTER */
+
 /* >>> TABLET <<< */
 @media only screen and (min-width:601px) and (max-width:900px) {
   header .container {
@@ -968,6 +1113,36 @@ article svg path {
     grid-template-columns: repeat(2, 1fr);
   }
 
+  /* FOOTER & NEWSLETTER */
+  .newsletter__grid {
+    grid-template-columns: 1.15fr 0.85fr;
+    padding: 30px;
+    gap: 1rem;
+  }
+
+  .pc__newsletter svg {
+    width: 25px;
+    height: 25px;
+  }
+
+  .pc__newsletter h3 {
+    font-size: 25px;
+  }
+
+  .pc__newsletter p {
+    font-size: 14px;
+    line-height: 18px;
+  }
+
+  .newsletter__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  footer :where(.ft__menu, .copyright) {
+    padding-inline: 1.25rem;
+  }
+
+  /* end of FOOTER & NEWSLETTER */
 }
 
 /* >>> MOBILE <<< */
@@ -1065,4 +1240,46 @@ article svg path {
   .guides__grid {
     grid-template-columns: none;
   }
+
+  /* FOOTER & NEWSLETTER */
+  .newsletter__grid {
+    grid-template-columns: none;
+    gap: 1rem;
+    padding: 30px;
+    border-radius: 20px;
+  }
+
+  .pc__newsletter svg {
+    width: 25px;
+    height: 25px;
+  }
+
+  .label_box span {
+    font-size: 12px;
+  }
+
+  .pc__newsletter h3 {
+    font-size: 25px;
+  }
+
+  .pc__newsletter .form__fields input {
+    padding: 15px 10px;
+    font-size: 14px;
+  }
+
+  .pc__newsletter button.newsletter__submit {
+    padding: 15px 10px;
+    font-size: 14px;
+  }
+
+  footer :where(.ft__menu, .copyright) {
+    padding-inline: 1.25rem;
+  }
+
+  footer .ft__menu {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  /* end of FOOTER & NEWSLETTER */
 }

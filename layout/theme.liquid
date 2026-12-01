@@ -24,18 +24,18 @@
     {% comment %} Font-Family {% endcomment %}
 
     {% style %}
-      {{ settings.font_heading | font_face: font_display: 'swap' }}
-      {{ settings.font_body | font_face: font_display: 'swap' }}
+        {{ settings.font_heading | font_face: font_display: 'swap' }}
+        {{ settings.font_body | font_face: font_display: 'swap' }}
 
-      :root {
-      --font-body-family: {{ settings.font_body.family }}, {{ settings.font_body.fallback_families }};
-      --font-body-style: {{ settings.font_body.style }};
-      --font-body-weight: {{ settings.font_body.weight }};
+        :root {
+        --font-body-family: {{ settings.font_body.family }}, {{ settings.font_body.fallback_families }};
+        --font-body-style: {{ settings.font_body.style }};
+        --font-body-weight: {{ settings.font_body.weight }};
 
-      --font-heading-family: {{ settings.font_heading.family }}, {{ settings.font_heading.fallback_families }};
-      --font-heading-style: {{ settings.font_heading.style }};
-      --font-heading-weight: {{ settings.font_heading.weight }};
-    }
+        --font-heading-family: {{ settings.font_heading.family }}, {{ settings.font_heading.fallback_families }};
+        --font-heading-style: {{ settings.font_heading.style }};
+        --font-heading-weight: {{ settings.font_heading.weight }};
+      }
     {% endstyle %}
 
     {{ content_for_header }}
@@ -56,5 +56,7 @@
     <main id="MainContent">
       {{ content_for_layout }}
     </main>
+
+    {% sections 'footer-group' %}
   </body>
 </html>

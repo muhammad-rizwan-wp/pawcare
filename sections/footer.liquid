@@ -1,0 +1,119 @@
+<div style="background: {{ section.settings.footer_bg }}">
+  <div
+    class="container"
+    style="
+      --ft-menu-heading: {{section.settings.heading_color}};
+      --ft-menuitem-color: {{section.settings.menu_item_color}};
+      --ft-menuhover-color: {{section.settings.menu_item_hover}};
+    "
+  >
+    <div class="ft__menu {{ section.settings.menu_css_class }}">
+      {% for block in section.blocks %}
+        {% if block.type == 'footer_menu' %}
+          <div class="ft__menu-col">
+            {% if block.settings.menu_category_name != blank %}
+              <h4>{{ block.settings.menu_category_name }}</h4>
+            {% endif %}
+            {% if block.settings.menu_selected != blank %}
+              <ul class="ft__menu-list">
+                {% for link in block.settings.menu_selected.links %}
+                  <li>
+                    <a href="{{ link.url }}">{{ link.title }}</a>
+                    {% if link.links.size > 0 %}
+                      <ul class="ft__submenu">
+                        {% for child_link in link.links %}
+                          <li>
+                            <a href="{{ child_link.url }}">{{ child_link.title }}</a>
+                          </li>
+                        {% endfor %}
+                      </ul>
+                    {% endif %}
+                  </li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+          </div>
+        {% endif %}
+      {%- endfor %}
+    </div>
+    <div class="copyright">
+      <p>
+        ©{{ 'now' | date: '%Y' }}
+        {{ section.settings.copyright_text }}
+      </p>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Footer",
+  "tag": "footer",
+  "class": "pc__footer",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Menu Settings"
+    },
+    {
+      "type": "text",
+      "id": "menu_css_class",
+      "label": "Add CSS Classes",
+      "info": "Add space if more than one"
+    },
+    {
+      "type": "color",
+      "id": "footer_bg",
+      "label": "Section Background"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color"
+    },
+    {
+      "type": "color",
+      "id": "menu_item_color",
+      "label": "Menu Item Color"
+    },
+    {
+      "type": "color",
+      "id": "menu_item_hover",
+      "label": "Menu Item Hover"
+    },
+    {
+      "type": "text",
+      "id": "copyright_text",
+      "label": "Copyright Text"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "footer_menu",
+      "name": "Footer Menu",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Menu Columns Content"
+        },
+        {
+          "type": "text",
+          "id": "menu_category_name",
+          "label": "Menu Category Title"
+        },
+        {
+          "type": "link_list",
+          "id": "menu_selected",
+          "label": "Select a Menu"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "footer",
+      "category": "Footer"
+    }
+  ]
+}
+{% endschema %}

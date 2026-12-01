@@ -1,0 +1,73 @@
+{
+  "type": "footer",
+  "name": "Footer Group",
+  "sections": {
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "label_text": "Vet Formulated & Approved",
+        "heading": "Join the PawCare Family",
+        "newsletter_content": "Get 15% off your first order plus monthly vet-approved pet wellness guides delivered to your inbox.",
+        "form_btn_text": "Subscribe",
+        "section_bg": "#f7f4ee",
+        "card_bg": "#ffffff",
+        "color_groups": "#012d1d",
+        "input_bg": "#f7f4ee",
+        "input_border": "#e5ebe5",
+        "newsletter_btn_color": "#f7f4ee",
+        "btn_bgcolor": "#2d5a43",
+        "btn_bg_hover": "#414844",
+        "email_label": "Email",
+        "email_placeholder": "Enter your email address"
+      }
+    },
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "footer_menu_QHxJTK": {
+          "type": "footer_menu",
+          "settings": {
+            "menu_category_name": "Shop",
+            "menu_selected": "main-menu"
+          }
+        },
+        "footer_menu_xUU9fn": {
+          "type": "footer_menu",
+          "settings": {
+            "menu_category_name": "About",
+            "menu_selected": "main-menu"
+          }
+        },
+        "footer_menu_HtJ4V3": {
+          "type": "footer_menu",
+          "settings": {
+            "menu_category_name": "Customer Care",
+            "menu_selected": "main-menu"
+          }
+        },
+        "footer_menu_bV7LUa": {
+          "type": "footer_menu",
+          "settings": {
+            "menu_category_name": "Policies & Legal",
+            "menu_selected": "main-menu"
+          }
+        }
+      },
+      "block_order": [
+        "footer_menu_QHxJTK",
+        "footer_menu_xUU9fn",
+        "footer_menu_HtJ4V3",
+        "footer_menu_bV7LUa"
+      ],
+      "settings": {
+        "menu_css_class": "four__col",
+        "footer_bg": "#f7f4ee",
+        "heading_color": "#2d5a43",
+        "menu_item_color": "#414844",
+        "menu_item_hover": "#2D5A43",
+        "copyright_text": "PawCare Pet Supplies Inc. Vet approved & crafted with love."
+      }
+    }
+  },
+  "order": ["newsletter", "footer"]
+}
