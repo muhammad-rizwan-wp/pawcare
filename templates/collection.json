@@ -1,0 +1,25 @@
+{
+  "sections": {
+    "main-banner": {
+      "type": "collection-banner",
+      "settings": {
+        "banner_label": "Holistic & Biologist Formulated",
+        "banner_heading": "All Pet Essentials & Care",
+        "banner_body": "Vet-formulated nutrition, enrichment toys, orthopedic beds, and natural grooming essentials engineered for vitality, longevity, and joy.",
+        "section_bg": "#fdfbf7",
+        "section_top_border": "#e5ebe5",
+        "label_color": "",
+        "label_bg": "#d8e2dc",
+        "heading_color": "#012d1d",
+        "para_color": "#012d1d"
+      }
+    },
+    "product-catlog": {
+      "type": "catlog-grid",
+      "settings": {
+        "section_bg": "#FDFBF7"
+      }
+    }
+  },
+  "order": ["main-banner", "product-catlog"]
+}

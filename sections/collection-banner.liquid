@@ -1,0 +1,92 @@
+<div style="background: {{ section.settings.section_bg }}; border-top: 1px solid {{ section.settings.section_top_border }}">
+  <div class="container">
+    <div
+      class="section-content"
+      style="
+        --label-color: {{section.settings.label_color}};
+        --label-bg: {{section.settings.label_bg}};
+        --heading-color: {{section.settings.heading_color}};
+        --body-color: {{section.settings.para_color}};
+      "
+    >
+      {% if section.settings.banner_label != blank %}
+        <div class="pc__section-label">
+          {{ section.settings.banner_label }}
+        </div>
+      {% endif %}
+
+      {% if section.settings.banner_heading != blank %}
+        <h1 class="head__h1">{{ section.settings.banner_heading }}</h1>
+      {% endif %}
+
+      {% if section.settings.banner_body != blank %}
+        <p class="banner__p">{{ section.settings.banner_body }}</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Collection Banner",
+  "tag": "section",
+  "class": "collection__banner",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Banner Content"
+    },
+    {
+      "type": "text",
+      "id": "banner_label",
+      "label": "Label",
+      "info": "If no label, leave as blank"
+    },
+    {
+      "type": "text",
+      "id": "banner_heading",
+      "label": "Heading"
+    },
+    {
+      "type": "textarea",
+      "id": "banner_body",
+      "label": "Body"
+    },
+    {
+      "type": "header",
+      "content": "Banner Style"
+    },
+    {
+      "type": "color",
+      "id": "section_bg",
+      "label": "Section Background"
+    },
+    {
+      "type": "color",
+      "id": "section_top_border",
+      "label": "Border",
+      "info": "Enter section top border color"
+    },
+    {
+      "type": "color",
+      "id": "label_color",
+      "label": "Label Color"
+    },
+    {
+      "type": "color",
+      "id": "label_bg",
+      "label": "Label Background"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color"
+    },
+    {
+      "type": "color",
+      "id": "para_color",
+      "label": "Body Color"
+    }
+  ]
+}
+{% endschema %}

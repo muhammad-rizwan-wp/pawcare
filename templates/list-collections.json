@@ -1,0 +1,67 @@
+{
+  "sections": {
+    "main-banner": {
+      "type": "collection-banner",
+      "settings": {
+        "banner_label": "Vet-Curated Formulations & Gear",
+        "banner_heading": "Explore All Collections",
+        "banner_body": "Browse our science-backed wellness formulas, wholesome nutrition, orthopedic comfort, and enriching play collections tailored strictly to canine and feline biological needs.",
+        "section_bg": "#FDFBF7",
+        "section_top_border": "#E5EBE5",
+        "label_color": "#2D5A43",
+        "label_bg": "#E5EBE5",
+        "heading_color": "#012D1D",
+        "para_color": "#012D1D"
+      }
+    },
+    "main-list": {
+      "type": "main-list-collections",
+      "blocks": {
+        "collection_card_7hgytJ": {
+          "type": "collection_card",
+          "settings": {
+            "show_collection": true,
+            "collection": "automated-collection",
+            "badge_text": "",
+            "custom_description": ""
+          }
+        },
+        "collection_card_MdrNLK": {
+          "type": "collection_card",
+          "settings": {
+            "show_collection": true,
+            "collection": "gaming-gadgets",
+            "badge_text": "",
+            "custom_description": ""
+          }
+        },
+        "collection_card_KhUjHY": {
+          "type": "collection_card",
+          "settings": {
+            "show_collection": true,
+            "collection": "best-seller",
+            "badge_text": "",
+            "custom_description": ""
+          }
+        }
+      },
+      "block_order": [
+        "collection_card_7hgytJ",
+        "collection_card_MdrNLK",
+        "collection_card_KhUjHY"
+      ],
+      "settings": {
+        "enable_sec": true,
+        "section_bg": "#FDFBF7",
+        "display_mode": "selected",
+        "hide_empty_collection": true,
+        "collections_per_page": 12,
+        "columns_desktop": 3,
+        "show_price_range": true,
+        "show_feature_tags": true,
+        "cta_label": "Shop Collection"
+      }
+    }
+  },
+  "order": ["main-banner", "main-list"]
+}

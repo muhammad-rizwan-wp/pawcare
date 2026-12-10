@@ -1,0 +1,93 @@
+<div style="background: {{ section.settings.section_bg }}">
+  <div class="container">
+    <div class="catlog__grid">
+      {% for product in collection.products %}
+        <article>
+          <div class="img__col">
+            {{ product.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', alt: product.title }}
+          </div>
+          <div class="info">
+            <h3>{{ product.title }}</h3>
+            <div class="desc">
+              {{ product.description | strip_html | truncate: 120 }}
+            </div>
+            <div class="product__meta">
+              {% if product.type != blank %}
+                <p><strong>Product Type: </strong> {{ product.type }}</p>
+              {% endif %}
+              <p>
+                <strong>Availability: </strong>
+                {% if product.available %}
+                  In Stock
+                {% else %}
+                  Out of Stock
+                {% endif %}
+              </p>
+            </div>
+            <div class="catlog__footer">
+              <div>
+                {% form 'product', product %}
+                  {% comment %} Variant ID {% endcomment %}
+                  {% comment %}
+                    <input
+                      type="hidden"
+                      name="id"
+                      value="{{ product.selected_or_first_available_variant.id }}"
+                      class="selected-variant-id"
+                    >
+                    <div>
+                      <label for="Quantity-{{ product.id }}">Quantity</label>
+                      <input
+                        id="Quantity-{{ product.id }}"
+                        type="number"
+                        name="quantity"
+                        value="1"
+                        min="1"
+                      >
+                    </div>
+                  {% endcomment %}
+                  <div class="catlog__action">
+                    {% comment %} Add to CART {% endcomment %}
+                    <button
+                      type="submit"
+                      name="add"
+                      {% unless product.selected_or_first_available_variant.available %}
+                        disabled
+                      {% endunless %}
+                    >
+                      {% if product.selected_or_first_available_variant.available %}
+                        Add to Cart
+                      {% else %}
+                        Sold Out
+                      {% endif %}
+                    </button>
+                    <a href="{{ product.url }}" class="view__product"> View Product</a>
+                  </div>
+                {% endform %}
+              </div>
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Product Catlog",
+  "tag": "section",
+  "class": "product__catlog",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Settings"
+    },
+    {
+      "type": "color",
+      "id": "section_bg",
+      "label": "Section Background"
+    }
+  ]
+}
+{% endschema %}
