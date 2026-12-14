@@ -1,0 +1,153 @@
+<div style="background: {{ section.settings.section_bg }}">
+  <div class="container">
+    {% paginate blog.articles by section.settings.blogs_per_page %}
+      <div class="blogs__grid">
+        {% if blog.articles.size > 0 %}
+          {% for article in blog.articles %}
+            {% liquid
+              assign words = article.content | strip_html | strip | split: ' '
+              assign word_count = words.size
+
+              assign read_mins = word_count | plus: 199 | divided_by: 200 | at_least: 2
+              assign tag_handles = ''
+              for t in article.tags
+                assign h = t | handleize
+                assign tag_handles = tag_handles | append: '' | append: h
+              endfor
+            %}
+            <article class="blog__card">
+              <div class="card__hero">
+                {% if article.image != blank %}
+                  {{
+                    article.image
+                    | image_url: width: 600
+                    | image_tag: class: 'img__col', alt: article.title, widths: '500, 800', loading: 'lazy'
+                  }}
+                {% endif %}
+                <div class="meta__info">
+                  {% if article.tags.first != blank %}
+                    <span class="tag">{{ article.tags.first }}</span>
+                  {% endif %}
+                  {% if section.settings.show_readtime %}
+                    <span class="read__mins">{{ read_mins }} min read</span>
+                  {% endif %}
+                </div>
+              </div>
+              <div class="card__content">
+                {% if section.settings.show_publish_date %}
+                  <p>
+                    <strong>Publish Date: </strong
+                    ><span>{{ article.published_at | date: format: 'abbreviated_date' }}</span>
+                  </p>
+                {% endif %}
+                <h3>{{ article.title }}</h3>
+                {% if section.settings.show_excerpt %}
+                  <p>
+                    {% if article.excerpt != blank %}
+                      {{ article.excerpt | strip_html | truncatewords: 24 | escape }}
+                    {% else %}
+                      {{ article.content | strip_html | truncatewords: 24 | escape }}
+                    {% endif %}
+                  </p>
+                {% endif %}
+                <div class="card__footer">
+                  {% if section.settings.show_author %}
+                    <p>
+                      <span><strong>Author: </strong>{{ article.author }}</span>
+                    </p>
+                  {% endif %}
+                  <a href="{{ article.url }}">{{ section.settings.blog_cta }}</a>
+                </div>
+              </div>
+            </article>
+          {% endfor %}
+        {% endif %}
+      </div>
+      {% if paginate.pages > 1 %}
+        <nav class="pagination">
+          <a
+            href="{{ paginate.previous.url | default: '#'}}"
+            class="arrow prev {% unless paginate.previous %} is-disabled{% endunless %}"
+            >←</a
+          >
+          {% for part in paginate.parts %}
+            {% if part.is_link %}
+              <a href="{{ part.url }}" class="page">{{ part.title }}</a>
+            {% else %}
+              <span class="page{% if part.title == paginate.current_page %} is-current{% endif %}">
+                {{ part.title }}
+              </span>
+            {% endif %}
+          {% endfor %}
+          <a
+            href="{{ paginate.next.url | default: '#'}}"
+            class="arrow next {% unless paginate.next %} is-disabled{% endunless %}"
+            >→</a
+          >
+        </nav>
+      {% endif %}
+    {% endpaginate %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Blog Grid",
+  "tag": "section",
+  "class": "blogs__section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Settings"
+    },
+    {
+      "type": "color",
+      "id": "section_bg",
+      "label": "Section Background"
+    },
+    {
+      "type": "header",
+      "content": "Blog Settings"
+    },
+    {
+      "type": "range",
+      "id": "blogs_per_page",
+      "min": 3,
+      "max": 15,
+      "step": 3,
+      "default": 9,
+      "label": "Blogs per Page"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_author",
+      "label": "Show Author",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_publish_date",
+      "label": "Show Publish Date",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_readtime",
+      "label": "Show Read Time",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_excerpt",
+      "label": "Show Excerpt",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "blog_cta",
+      "label": "Button Text",
+      "default": "Read Article"
+    }
+  ]
+}
+{% endschema %}

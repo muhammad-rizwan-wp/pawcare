@@ -1,0 +1,29 @@
+{
+  "sections": {
+    "banner": {
+      "type": "blog-banner",
+      "settings": {
+        "enable_section": true,
+        "show_tags": true,
+        "section_bg": "#fdfbf7",
+        "section_top_border": "#e5ebe5",
+        "section_label": "Vet-Verified Wellness & Nutrition Journal",
+        "section_heading": "The PawCare Journal: Science-Backed Pet Care & Holistic Wellness",
+        "section_copy": "Practical, vet-approved advice on canine and feline nutrition, preventative longevity, behavioral cues, and clean grooming rituals."
+      }
+    },
+    "blogs": {
+      "type": "blog-grid",
+      "settings": {
+        "section_bg": "#e5ebe5",
+        "blogs_per_page": 9,
+        "show_author": true,
+        "show_publish_date": true,
+        "show_readtime": true,
+        "show_excerpt": true,
+        "blog_cta": "Read Article"
+      }
+    }
+  },
+  "order": ["banner", "blogs"]
+}

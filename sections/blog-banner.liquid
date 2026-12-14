@@ -1,0 +1,93 @@
+{% if section.settings.enable_section %}
+  <div style="background: {{ section.settings.section_bg }}; border-top: 1px solid {{ section.settings.section_top_border }};">
+    <div class="container">
+      <div class="hero__content">
+        {% if section.settings.section_label != blank %}
+          <div class="hero__badge">
+            <span>{{ section.settings.section_label | escape }}</span>
+          </div>
+        {% endif %}
+
+        {% if section.settings.section_heading != blank %}
+          <h1 class="head__h1">{{ section.settings.section_heading }}</h1>
+        {% endif %}
+
+        {% if section.settings.section_copy != blank %}
+          <div class="desc">
+            <p>{{ section.settings.section_copy | escape | newline_to_br }}</p>
+          </div>
+        {% endif %}
+
+        {% if section.settings.show_tags and blog.all_tags.size > 0 %}
+          <div class="blog__banner-tags">
+            {% for tag in blog.all_tags %}
+              <a href="{{ blog.url }}/tagged/{{ tag | handleize }}">
+                {{ tag }}
+              </a>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Blog Banner",
+  "tag": "section",
+  "class": "blog__banner",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Banner Section Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_section",
+      "label": "Show Section",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_tags",
+      "label": "Show Tags",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "section_bg",
+      "label": "Section Background"
+    },
+    {
+      "type": "color",
+      "id": "section_top_border",
+      "label": "Section Border Color"
+    },
+    {
+      "type": "header",
+      "content": "Section Content"
+    },
+    {
+      "type": "text",
+      "id": "section_label",
+      "label": "Label"
+    },
+    {
+      "type": "text",
+      "id": "section_heading",
+      "label": "Heading"
+    },
+    {
+      "type": "textarea",
+      "id": "section_copy",
+      "label": "Body"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Blog Banner"
+    }
+  ]
+}
+{% endschema %}
