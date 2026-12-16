@@ -1,0 +1,58 @@
+{% liquid
+  assign post = article
+%}
+<div class="blog__bg" style="background-image: url('{{ post.image | image_url: width: 2400 }}')">
+  <div class="single-post__overlay"></div>
+  <div class="container">
+    <div class="content">
+      {% if section.settings.show_firsttag %}
+        <span class="tag">
+          {{ post.tags.first }}
+        </span>
+      {% endif %}
+      <h1>{{ post.title }}</h1>
+      {% if section.settings.show_author or section.settings.show_publishdate %}
+        <div class="meta">
+          {% if section.settings.show_author %}
+            <span class="author">{{ post.author }}</span>
+          {% endif %}
+          <span class="divider">|</span>
+          {% if section.settings.show_publishdate %}
+            <span class="publish_date">{{ post.published_at | date: '%B %d, %Y' }}</span>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Blog Hero",
+  "tag": "section",
+  "class": "blog__hero",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Blog Hero Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_firsttag",
+      "label": "Show First Tag",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_author",
+      "label": "Show Author",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_publishdate",
+      "label": "Show Publish Date",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

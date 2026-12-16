@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "hero": {
+      "type": "blog-hero",
+      "settings": {}
+    },
+    "content": {
+      "type": "blog-content",
+      "settings": {}
+    }
+  },
+  "order": ["hero", "content"]
+}

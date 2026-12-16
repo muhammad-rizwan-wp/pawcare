@@ -1,0 +1,63 @@
+<div>
+  <div class="container">
+    <div class="wrapper">
+      <article>
+        {{ article.content }}
+      </article>
+      <aside>
+        {% assign recent_blog = blog %}
+
+        {% if recent_blog == blank %}
+          {% assign recent_blog = blogs.news %}
+        {% endif %}
+
+        <div class="recent-posts-sidebar">
+          <h3 class="recent-posts-heading">Recent Posts</h3>
+
+          <ul class="recent-posts-list">
+            {% for article in recent_blog.articles limit: 5 %}
+              <li class="recent-post-item">
+                <a href="{{ article.url }}" class="recent-post-link">
+                  {% if article.image %}
+                    <img
+                      src="{{ article.image | image_url: width: 150 }}"
+                      alt="{{ article.title | escape }}"
+                      width="75"
+                      height="75"
+                      loading="lazy"
+                    >
+                  {% endif %}
+
+                  <div class="content">
+                    <h4>{{ article.title }}</h4>
+                    <span>
+                      {{ article.published_at | date: '%B %d, %Y' }}
+                    </span>
+                  </div>
+                </a>
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Blog Content",
+  "tag": "section",
+  "class": "blog__body-content",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Background Color"
+    },
+    {
+      "type": "color",
+      "id": "sec_bg",
+      "label": "Background"
+    }
+  ]
+}
+{% endschema %}
