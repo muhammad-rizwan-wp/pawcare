@@ -1428,6 +1428,89 @@ aside .recent-post-link img {
   border-radius: 5px;
 }
 
+/*===================================================================================
+* PAGE 404
+*====================================================================================*/
+.section-404 .container {
+  min-height: calc(85vh - 80px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.svg_404 {
+  margin-bottom: 1.5rem;
+}
+
+.svg_404 svg {
+  max-width: 250px;
+}
+
+.section-404 .content {
+  text-align: center;
+}
+
+.section-404 span.badge_txt {
+  background: var(--color-caramel);
+  color: var(--color-cream);
+  font-size: 14px;
+  padding: 10px 20px;
+  border-radius: 99px;
+}
+
+.section-404 h1 {
+  font-size: 50px;
+  line-height: 60px;
+  color: var(--color-primary);
+  letter-spacing: -0.02rem;
+  margin-bottom: 1rem;
+}
+
+.section-404 p {
+  max-width: 70ch;
+  color: var(--color-muted);
+  font-size: 14px;
+  margin: 0 auto;
+  line-height: 18px;
+  margin-bottom: 1rem;
+}
+
+.section-404 .action__group {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.section-404 .btn {
+  border: 1px solid var(--color-primary);
+  background: transparent;
+  padding: 5px 10px;
+  border-radius: 99px;
+  font-size: 14px;
+  transition: 0.25s ease-in;
+}
+
+.section-404 .btn.home {
+  color: var(--color-priamry);
+}
+
+.section-404 .btn.home:hover {
+  background: var(--color-primary);
+  color: var(--color-cream);
+}
+
+.section-404 .btn.collections {
+  background: var(--color-primary);
+  color: var(--color-cream);
+}
+
+.section-404 .btn.collections:hover {
+  border: 1px solid var(--color-caramel);
+  background: var(--color-caramel);
+  color: var(--color-priamry);
+}
+
 /* FOOTER & NEWSLETTER */
 section.pc__newsletter {
   border-top: 1px solid #e5ebe5;
@@ -1832,6 +1915,23 @@ footer p {
 
   .blog__body-content .wrapper {
     grid-template-columns: none;
+  }
+
+  /*===================================================================================
+    * SINGLE BLOG
+    *====================================================================================*/
+
+  .section-404 .container {
+    min-height: calc(75vh - 70px);
+  }
+
+  .svg_404 svg {
+    max-width: 150px;
+  }
+
+  .section-404 h1 {
+    font-size: 30px;
+    line-height: 35px;
   }
 
   /* FOOTER & NEWSLETTER */

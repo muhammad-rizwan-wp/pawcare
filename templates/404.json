@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "main": {
+      "type": "page-not-found",
+      "settings": {}
+    }
+  },
+  "order": ["main"]
+}
