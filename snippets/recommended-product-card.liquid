@@ -1,0 +1,77 @@
+{% liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign has_dicount = false
+  if current_variant.compare_at_price > current_variant.price
+    assign has_dicount = true
+    assign diff = current_variant.compare_at_price | minus: current_variant.price
+    assign save_pic = diff | times: 100 | divided_by: current_variant.compare_at_price
+    assign save_txt = save_prefix | default: 'Save'
+  endif
+%}
+
+<article>
+  <div class="feature__img">
+    <a href="{{ product.url }}">
+      {% if product.featured_image != blank %}
+        {{
+          product.featured_image
+          | image_url: width: 400
+          | image_tag: widths: '320, 350, 400', alt: product.title, loading: 'lazy'
+        }}
+      {% else %}
+        {{ 'product-1' | placeholder_svg_tag: 'pc-card__placeholder' }}
+      {% endif %}
+    </a>
+    {% if has_dicount %}
+      <span class="discount">
+        {{ save_txt }}
+        {{ save_pic }}%
+      </span>
+    {% endif %}
+  </div>
+  <div class="body__content">
+    <div class="vendor">
+      {% if product.vendor != blank %}
+        <span>{{ product.vendor }}</span>
+      {% endif %}
+    </div>
+    <h3>{{ product.title }}</h3>
+    <div class="price__row">
+      <span class="regular_price">{{ current_variant.price | money }}</span>
+      {% if has_discount %}
+        <span class="cut-price">{{ current_variant.compare_at_price | money }}</span>
+      {% endif %}
+    </div>
+    {% if show_variants and product.has_only_default_variant == false %}
+      <div class="variants" role="group" aria-label="Select option for {{ product.title | escape }}">
+        {% for variant in product.variants limit: 4 %}
+          <button
+            type="button"
+            class="variants__btn {% if variant.id == current_variant.id %}is-active{% endif %}"
+            data-variant-id="{{ variant.id }}"
+            data-variant-price="{{ variant.price | money }}"
+            data-variant-available="{{ variant.available }}"
+            {% unless variant.available %}
+              disabled
+            {% endunless %}
+          >
+            {{ variant.title | escape }}
+          </button>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+  <div class="pro__footer">
+    {% if product.available %}
+      <button type="button" class="act_btn" data-variant-id="{{ current_variant.id }}">
+        {% if product.has_only_default_variant %}
+          Quick Add
+        {% else %}
+          Select
+        {% endif %}
+      </button>
+    {% else %}
+      <button type="button" class="act_btn" disabled>Sold Out</button>
+    {% endif %}
+  </div>
+</article>

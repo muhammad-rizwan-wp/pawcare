@@ -1,0 +1,80 @@
+{% assign rec_col = section.settings.collection | default: product.collections.first | default: collections.all -%}
+
+{% if section.settings.enable_section and rec_col.products.size > 0 %}
+  <div style="background: {{ section.settings.sec_bg }}">
+    <div class="container">
+      <div class="content">
+        <h2>{{ section.settings.heading }}</h2>
+      </div>
+      <div class="rec__grid">
+        {% for prod in rec_col.products %}
+          {% assign shown = 0 %}
+          {% if prod.id == product.id %}
+            {% continue %}
+          {% endif %}
+
+          {% assign shown = shown | plus: 1 %}
+          {% if shown > section.settings.products_limit %} {% break %} {% endif %}
+
+          {% render 'recommended-product-card', product: prod, show_variants: true %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Product Recommendations",
+  "tag": "section",
+  "class": "recommended__product",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_section",
+      "label": "Enable Section",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "sec_bg",
+      "label": "Section Background"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Product Collection",
+      "info": "If override collection please select it."
+    },
+    {
+      "type": "range",
+      "id": "products_limit",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "default": 4,
+      "label": "Products to Show"
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Complete Your Pet's Wellness Routine"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Recommendations",
+      "category": "General"
+    }
+  ]
+}
+{% endschema %}

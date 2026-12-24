@@ -118,6 +118,121 @@ function initTabs(container = document) {
   });
 }
 
+function initProduct(container = document) {
+  const productContainer = container.querySelector(
+    '[data-section-type="main-product"]',
+  );
+
+  if (!productContainer || productContainer.dataset.pdpInitialized === "true")
+    return;
+
+  productContainer.dataset.pdpInitialized = "true";
+
+  // Quantity Stepper
+  const qtyInput = productContainer.querySelector('input[name="quantity"]');
+  const buttons = productContainer.querySelectorAll(".qtn__btn");
+
+  if (qtyInput && buttons.length >= 2) {
+    const minsBtn = buttons[0];
+    const plusBtn = buttons[1];
+
+    minsBtn.addEventListener("click", () => {
+      qtyInput.value = Math.max(1, (parseInt(qtyInput.value, 10) || 1) - 1);
+
+      qtyInput.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+
+    plusBtn.addEventListener("click", () => {
+      qtyInput.value = (parseInt(qtyInput.value, 10) || 1) + 1;
+
+      qtyInput.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+
+    qtyInput.addEventListener("change", () => {
+      qtyInput.value = Math.max(1, parseInt(qtyInput.value, 10) || 1);
+    });
+  }
+}
+
+function initProductRecommendation(container = document) {
+  const cards = container.querySelectorAll(".rec__grid article");
+
+  cards.forEach((card) => {
+    if (card.dataset.cardInitialized === "true") return;
+
+    card.dataset.cardInitialized = "true";
+
+    const priceEl = card.querySelector(".regular_price");
+    const atcBtns = card.querySelector(".act_btn");
+    const variantBtns = card.querySelectorAll(".variants__btn");
+
+    // VARIANT - SELECTOR
+    variantBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (btn.disabled) return;
+
+        variantBtns.forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("add-active");
+
+        const variantId = btn.dataset.variantId;
+        const varianPrice = btn.dataset.varianPrice;
+
+        if (priceEl && varianPrice) {
+          priceEl.textContent = varianPrice;
+        }
+
+        if (atcBtns) {
+          atcBtns.dataset.variantId = variantId;
+          atcBtns.textContent = "Quick Add";
+        }
+      });
+    });
+
+    // QUICK ADD to CART
+    if (atcBtns) {
+      atcBtns.addEventListener("click", async () => {
+        const variantId = atcBtns.dataset.variantId;
+
+        if (!variantId || atcBtns.disabled) return;
+
+        const originalText = atcBtns.textContent;
+
+        atcBtns.disabled = true;
+        atcBtns.textContent = "Adding...";
+
+        try {
+          const res = await fetch("/cart/add.js", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              id: parseInt(variantId, 10),
+              quantity: 1,
+            }),
+          });
+
+          if (!res.ok) throw new Error("Failed to add to cart.");
+
+          atcBtns.textContent = "Added!";
+
+          if (typeof window.pawcareOpenCart === "function") {
+            await window.pawcareOpenCart();
+          }
+        } catch (error) {
+          console.error("Quick Add Error: ", error);
+          atcBtns.textContent = "Error";
+        } finally {
+          setTimeout(() => {
+            atcBtns.disabled = false;
+            atcBtns.textContent = originalText;
+          }, 1200);
+        }
+      });
+    }
+  });
+}
+
 /*------------------------------------------*/
 /* Initializer 
 /*------------------------------------------*/
@@ -125,6 +240,8 @@ function initTabs(container = document) {
 function initAllModules(container = document) {
   initHeaderMenu(container);
   initTabs(container);
+  initProduct(container);
+  initProductRecommendation(container);
 }
 
 // Run when the DOM content is ready
